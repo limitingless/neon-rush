@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a16">
+  <meta name="description" content="NEON RUSH — a fast, neon-soaked arcade survival game. Dodge, collect, and chase your high score.">
+  <title>NEON RUSH — Arcade Survival</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.0.20/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.0.20/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.0.20/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.0.20/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.0.20/700.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Rush home"><span class="brand-mark">N</span><span>NEON<span class="brand-accent">RUSH</span></span></a>
+      <div class="top-actions">
+        <div class="best-chip"><span class="tiny-dot"></span><span>BEST</span><strong id="best-top">000000</strong></div>
+        <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound"><span id="sound-icon">♫</span></button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-panel left-panel">
+        <div class="eyebrow">THE ARCADE</div>
+        <h1>OWN THE<br><span class="gradient-text">NIGHT.</span></h1>
+        <p class="intro-copy">One pilot. Endless waves. How long can you survive?</p>
+        <div class="mini-rule"></div>
+        <div class="stat-block"><span class="stat-label">CURRENT RUN</span><strong id="side-score">000000</strong></div>
+        <div class="stat-block"><span class="stat-label">BEST RUN</span><strong id="side-best">000000</strong></div>
+        <div class="stat-block"><span class="stat-label">WAVE</span><strong id="side-wave">01</strong></div>
+        <div class="tip-card"><span class="tip-icon">✦</span><div><b>QUICK TIP</b><p>Collect energy orbs to build your multiplier. Near misses earn bonus points!</p></div></div>
+      </aside>
+
+      <section class="cabinet" aria-label="Neon Rush game">
+        <div class="cabinet-top"><div class="live-label"><span class="live-dot"></span><span id="status-label">SYSTEM READY</span></div><div class="cabinet-tag">NR-01 <span>///</span> 2089</div></div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="game-canvas" aria-label="Game area. Use arrow keys or A and D to move." role="img"></canvas>
+          <div class="scanlines"></div>
+          <div class="hud">
+            <div><span class="hud-label">SCORE</span><strong id="hud-score">000000</strong></div>
+            <div class="hud-center"><span class="hud-label">WAVE</span><strong id="hud-wave">01</strong></div>
+            <div class="hud-right"><span class="hud-label">MULTIPLIER</span><strong id="hud-multiplier">x1</strong></div>
+          </div>
+
+          <div class="overlay" id="start-overlay">
+            <div class="overlay-content">
+              <div class="orbit-badge"><span>✦</span></div>
+              <div class="eyebrow">ARCADE SURVIVAL // 001</div>
+              <h2>NEON <span class="gradient-text">RUSH</span></h2>
+              <p class="overlay-copy">DODGE THE CHAOS. CHASE THE LIGHT.</p>
+              <button class="primary-button" id="start-button"><span>▶</span> START RUN</button>
+              <div class="key-hint"><kbd>←</kbd><kbd>→</kbd><span>OR</span><kbd>A</kbd><kbd>D</kbd><span>TO MOVE</span></div>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="pause-overlay">
+            <div class="overlay-content">
+              <div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED<span class="blink">_</span></h2>
+              <p class="overlay-copy">The neon waits for no one.</p>
+              <button class="primary-button" id="resume-button">▶ RESUME</button>
+              <p class="small-hint">Press SPACE to continue</p>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="gameover-overlay">
+            <div class="overlay-content">
+              <div class="eyebrow">SIGNAL LOST // RUN COMPLETE</div><h2 class="gameover-title">WIPE<span class="gradient-text">OUT</span></h2>
+              <p class="overlay-copy">That was a close one. Ready for another?</p>
+              <div class="result-row"><div><span>YOUR SCORE</span><strong id="final-score">000000</strong></div><div><span>BEST SCORE</span><strong id="final-best">000000</strong></div></div>
+              <div id="new-best" class="new-best hidden">✦ NEW PERSONAL BEST ✦</div>
+              <button class="primary-button" id="retry-button">↻ PLAY AGAIN</button>
+            </div>
+          </div>
+        </div>
+        <div class="cabinet-bottom"><div class="bottom-indicator"><span></span> NEURAL LINK ACTIVE</div><div class="bottom-controls"><span>SPACE <i>PAUSE</i></span><span>ESC <i>MENU</i></span></div></div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="eyebrow">HOW TO PLAY</div>
+        <div class="control-row"><div class="control-key">←<br>→</div><div><b>MOVE</b><p>Slide left & right</p></div></div>
+        <div class="control-row"><div class="control-key">SPACE</div><div><b>PAUSE</b><p>Take a quick break</p></div></div>
+        <div class="mini-rule"></div>
+        <div class="eyebrow">FIELD GUIDE</div>
+        <div class="guide-row"><span class="guide-orb energy-orb"></span><div><b>ENERGY</b><p>Collect for points</p></div></div>
+        <div class="guide-row"><span class="guide-orb danger-orb"></span><div><b>HAZARD</b><p>Don't touch these</p></div></div>
+        <div class="guide-row"><span class="guide-orb near-orb"></span><div><b>NEAR MISS</b><p>Risk it for a bonus</p></div></div>
+        <div class="best-card"><span>YOUR PERSONAL BEST</span><strong id="best-card">000000</strong><div class="best-footer">KEEP PUSHING <span>↗</span></div></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>© 2089 NEON RUSH INDUSTRIES</span><span>BUILT FOR THE BOLD <b>✦</b></span><span>V 1.0.0</span></footer>
+  </main>
+  <div class="mobile-controls" id="mobile-controls" aria-label="Touch controls"><button id="left-control" aria-label="Move left">←</button><button id="pause-control" aria-label="Pause game">Ⅱ</button><button id="right-control" aria-label="Move right">→</button></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
