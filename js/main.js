@@ -7,6 +7,7 @@ const audio = new AudioEngine();
 const ui = new UI();
 const game = new Game(canvas, {
   onUpdate: state => ui.update(state),
+  onState: state => { if (state === 'running') { ui.show(null); ui.setStatus('SYSTEM ONLINE'); } else if (state === 'paused') { ui.show('pause-overlay'); ui.setStatus('PAUSED'); } else if (state === 'menu') { ui.show('start-overlay'); ui.setStatus('SYSTEM READY'); } },
   onGameOver: result => { audio.stopMusic(); audio.effect('over'); ui.gameOver(result); },
   onCollect: () => audio.effect('collect'),
   onHit: () => audio.effect('hit'),
